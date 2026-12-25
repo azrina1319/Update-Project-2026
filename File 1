@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabah Micro-Merchant Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Sabah Micro-Merchant Tracker</h1>
+    <p>Daily OPEX, Profit Margin & Payment Channel Tracker</p>
+  </header>
+
+  <main>
+    <section class="card form-section">
+      <h2>Log Transaction</h2>
+      <form id="txForm">
+        <div class="form-row">
+          <label>Date
+            <input type="date" id="txDate" required>
+          </label>
+          <label>Category
+            <select id="category" required>
+              <option value="SALES">Sales</option>
+              <option value="STOCK">Stock Cost</option>
+              <option value="OPEX">Operating Expense (OPEX)</option>
+            </select>
+          </label>
+          <label>Payment Channel
+            <select id="channel" required>
+              <option value="CASH">Cash</option>
+              <option value="QR_EWALLET">QR / E-Wallet</option>
+              <option value="DIGITAL_WALLET">Digital Wallet</option>
+            </select>
+          </label>
+        </div>
+        <label>Description
+          <input type="text" id="description" placeholder="e.g. Waffle ingredients, DuitNow QR sales" required>
+        </label>
+        <label>Amount (MYR)
+          <input type="number" id="amount" step="0.01" min="0" required>
+        </label>
+        <button type="submit">Add Transaction</button>
+      </form>
+      <button id="loadSample" class="secondary">Load Sample Data</button>
+      <button id="clearAll" class="danger">Clear All Data</button>
+    </section>
+
+    <section class="card">
+      <h2>Daily Summary</h2>
+      <div id="dailySummary"></div>
+    </section>
+
+    <section class="card">
+      <h2>Payment Channel Breakdown (Sales)</h2>
+      <canvas id="channelChart" height="100"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Recent Transactions</h2>
+      <div id="txList"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
